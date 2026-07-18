@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公式识别 · Formula → LaTeX</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/katex/katex.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=3) }}">
+</head>
+<body>
+  <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+  <main class="page">
+
+    <header class="site-header">
+      <div class="title-row">
+        <h1>公式识别</h1>
+        <span class="latin">Formula&nbsp;→&nbsp;LaTeX</span>
+      </div>
+      <p class="subtitle">打印体与手写体公式图片识别，本地模型推理</p>
+      <hr class="rule">
+    </header>
+
+    <section class="panel" id="input-panel">
+      <h2 class="panel-title">Ⅰ. 输入</h2>
+
+      <div id="drop-zone" class="drop-zone" tabindex="0">
+        <div id="drop-hint" class="drop-hint">
+          <p class="drop-main">将图片拖至此处，或粘贴剪贴板中的截图</p>
+          <p class="drop-sub"><span class="link" id="pick-file">浏览文件…</span>　支持 PNG / JPG / WebP</p>
+        </div>
+        <div id="thumb-wrap" class="thumb-wrap" hidden>
+          <img id="thumb" alt="待识别公式图片预览">
+          <button id="clear-image" class="btn-text" type="button">移除图片</button>
+        </div>
+        <input type="file" id="file-input" accept="image/*" hidden>
+      </div>
+
+      <div class="controls">
+        <label class="check">
+          <input type="checkbox" id="enhance">
+          <span>手写增强（光照校正 / 背景去噪）</span>
+        </label>
+        <button id="recognize" class="btn-primary" disabled>识　别</button>
+      </div>
+    </section>
+
+    <section class="panel" id="result-panel" hidden>
+      <h2 class="panel-title">Ⅱ. 结果</h2>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">预览</span>
+          <span class="field-note">编辑下方源码可实时重渲染</span>
+        </div>
+        <div id="preview" class="preview"><span class="placeholder">—</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">LaTeX 源码</span>
+          <button id="copy" class="btn-text" type="button">复制</button>
+        </div>
+        <textarea id="latex" spellcheck="false" rows="3" autocomplete="off"></textarea>
+      </div>
+
+      <dl class="meta">
+        <div><dt>来源</dt><dd id="meta-source">—</dd></div>
+        <div><dt>置信度</dt><dd id="meta-conf">—</dd></div>
+        <div><dt>耗时</dt><dd id="meta-time">—</dd></div>
+        <div class="meta-msg"><dt>状态</dt><dd id="meta-msg">—</dd></div>
+      </dl>
+    </section>
+
+    <footer class="site-footer">
+      <hr class="rule">
+      <p>本地识别 · PP-FormulaNet_plus-L · 可选 Mathpix 在线降级</p>
+      <p class="footer-links"><button id="fx-toggle" class="btn-text" type="button">背景动效：开</button></p>
+    </footer>
+
+  </main>
+
+  <div id="status" class="status" hidden></div>
+
+  <script src="{{ url_for('static', filename='vendor/katex/katex.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js', v=3) }}"></script>
+  <script src="{{ url_for('static', filename='js/formula-flow.js', v=3) }}"></script>
+</body>
+</html>

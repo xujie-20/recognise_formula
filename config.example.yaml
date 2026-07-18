@@ -1,0 +1,25 @@
+# 本地配置模板：复制为 config.yaml 后按需修改（config.yaml 不入库）
+local:
+  backend: "ppformulanet"      # 本地识别后端：ppformulanet（精度更高）或 unimernet
+  device: "cuda"               # cpu 或 cuda
+  confidence_threshold: 0.6    # 低于此值触发在线降级
+  unimernet_config: "unimernet_config.yaml"  # UniMERNet 配置文件路径（backend=unimernet 时生效）
+  release_gpu_memory: true     # 每次识别后是否调用 empty_cache 释放临时显存缓存
+  unload_after_predict: false  # 每次识别后是否卸载模型以彻底释放显存（仅 unimernet 后端支持）
+
+ppformulanet:
+  # 可选：PP-FormulaNet_plus-L（精度最高）/ PP-FormulaNet_plus-M / PP-FormulaNet_plus-S / PP-FormulaNet-L
+  model_name: "PP-FormulaNet_plus-L"
+
+online:
+  enabled: false
+  # 在 https://accounts.mathpix.com/ 注册后获取
+  app_id: ""
+  app_key: ""
+  api_url: "https://api.mathpix.com/v3/text"
+  # 可选：限制调用次数，避免误触发导致额度耗尽
+  max_calls: 100
+
+preprocess:
+  # 图片最大边长，避免过大输入拖慢模型
+  max_size: 1024

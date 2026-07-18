@@ -1,0 +1,18 @@
+# 本地识别后端二选一或共存：
+# - PP-FormulaNet（默认，精度更高）：需要 paddleocr + paddlepaddle
+# - UniMERNet：需要 unimernet[full] + torch
+unimernet[full]
+paddleocr[doc-parser]>=3.7
+flask>=3.0
+pillow>=10.0
+requests>=2.31
+pyyaml>=6.0
+modelscope>=1.38
+
+# 注意：GPU 加速需要单独安装对应框架的 CUDA 版本
+# PyTorch（UniMERNet 用）：
+#   pip install torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cu128
+# PaddlePaddle（PP-FormulaNet 用，Windows 目前最高 cu126，兼容 CUDA 12.8 驱动）：
+#   pip install paddlepaddle-gpu==3.3.1 -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
+# 装完 paddlepaddle 后必须统一 nvidia 库版本（否则 torch/paddle DLL 冲突报 WinError 127）：
+#   pip install --no-deps nvidia-cudnn-cu12==9.19.0.56 nvidia-cublas-cu12==12.8.4.1 nvidia-cuda-runtime-cu12==12.8.57 nvidia-cufft-cu12==11.3.3.83 nvidia-curand-cu12==10.3.9.90 nvidia-cusolver-cu12==11.7.3.90 nvidia-cusparse-cu12==12.5.8.93

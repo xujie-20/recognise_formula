@@ -1,0 +1,27 @@
+# ===== 模型权重（体积大，GitHub 单文件限 100MB，一律不入库）=====
+models/
+output/
+
+# PaddleX / HuggingFace 等框架的本地缓存（默认在用户目录，防止误改配置后入库）
+.paddlex/
+.cache/
+
+# ===== 本地配置（含 API 密钥，禁止入库；用 config.example.yaml 复制生成）=====
+config.yaml
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ===== 临时产物 =====
+.tmp_shots/
+*.log
